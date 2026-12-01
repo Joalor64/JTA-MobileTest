@@ -104,16 +104,14 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y gcc-multilib g++-multilib
 
       - name: Installing Libraries
-        run: haxe --interp -cp ./actions/libs-installer -D analyzer-optimize -main Main
-
-      - name: Compile hxcpp
         run: |
-          cd .haxelib/hxcpp/git/tools/run
+          haxe --interp -cp ./actions/libs-installer -D analyzer-optimize -main Main
+          haxelib run libhxcpp setup
+
+      - name: Build hxcpp
+        run: |
+          cd "$(haxelib libpath libhxcpp)/tools/hxcpp"
           haxe compile.hxml
-          cd ..
-          cd ./hxcpp
-          haxe compile.hxml
-          cd ../../../../..
 
       - name: Rebuild extension-webm
         if: matrix.target != 'android'
