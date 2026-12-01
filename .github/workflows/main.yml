@@ -22,7 +22,7 @@ jobs:
 
           - target: macos
             title: macOS
-            runs-on: macos-14
+            runs-on: macos-15
             artifact_path: export/debug/macos/bin
             artifact_name: macOSBuild
 
@@ -105,6 +105,15 @@ jobs:
 
       - name: Installing Libraries
         run: haxe --interp -cp ./actions/libs-installer -D analyzer-optimize -main Main
+
+      - name: Compile hxcpp
+        run: |
+          cd .haxelib/hxcpp/git/tools/run
+          haxe compile.hxml
+          cd ..
+          cd ./hxcpp
+          haxe compile.hxml
+          cd ../../../../..
 
       - name: Rebuild extension-webm
         if: matrix.target != 'android'
